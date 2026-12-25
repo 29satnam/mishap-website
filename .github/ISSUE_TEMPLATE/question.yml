@@ -1,0 +1,12 @@
+name: A question or an idea
+description: Anything else
+body:
+  - type: markdown
+    attributes:
+      value: Everybody can read this. Please leave out your name, email address and anything about payments.
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like to know, or tell us?
+    validations:
+      required: true

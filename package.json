@@ -1,0 +1,11 @@
+{
+	"name": "mishap-website",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"fetch": "node tools/fetch-appstore.mjs",
+		"build": "node build.mjs",
+		"test": "node test/site.test.mjs && node test/room.test.mjs",
+		"serve": "python3 -m http.server 8123 --directory dist"
+	}
+}

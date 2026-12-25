@@ -1,0 +1,27 @@
+name: Something is broken
+description: A room, a purchase, a crash, or something that looks wrong
+body:
+  - type: markdown
+    attributes:
+      value: Everybody can read this. Please leave out your name, email address and anything about payments.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Which device, and which system version?
+      placeholder: iPhone 17, iOS 26
+  - type: input
+    id: where
+    attributes:
+      label: Which world, room and difficulty?
+      placeholder: The Kitchen, room 12, Brutal
+  - type: input
+    id: version
+    attributes:
+      label: Version of the game
+      description: It is at the bottom of Settings.
