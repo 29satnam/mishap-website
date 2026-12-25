@@ -24,4 +24,4 @@ body:
     id: version
     attributes:
       label: Version of the game
-      description: It is at the bottom of Settings.
+      description: In Settings, under Help and privacy.
