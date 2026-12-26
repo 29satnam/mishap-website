@@ -33,6 +33,7 @@ export const support = [
 	['My progress isn’t on my other device', ['Use the same Apple Account on both, with iCloud switched on for Mishap in the device’s settings. Open the game on the first device, wait a moment, then open it on the second.']],
 	['Does deleting the game delete my progress?', ['It deletes what is on that device. If iCloud was on, your progress is still in your own iCloud and comes back when you install the game again.']],
 	['My controller or keyboard does nothing', ['Connect it in the device’s Bluetooth settings first, then start the game again. With a keyboard you can choose your own keys under Settings, Controls on a Mac.']],
+	['How do I share a fail?', ['After you die, press Share this fail. The game cuts a short clip of it for Reels, Stories, Threads, X, TikTok and Shorts, and copies words for your post. It needs your yes to keep fails: Settings, Film my fails. The game makes these clips on iPhone, iPad and Mac.']],
 	['How do I record a clip?', ['Open Share and record in the game’s Settings or pause menu and press Record a clip. Your device asks whether that is all right. Play, then press Stop recording in the pause menu, and choose whether to share the clip tall or wide. If the button isn’t there, your device’s own screen recorder works everywhere.']],
 	['A room can’t be finished', ['Every room can. Some need somebody to go first: your body stays where it fell, and you can stand on it. If you are sure it is broken, tell us the world, the room number and your difficulty.']],
 ];
