@@ -23,7 +23,7 @@ export const faq = [
 	['What do the purchases do?', 'Sparks put you back where you fell instead of at the start of the room. Outfits take a few hits for you in every try. Coins buy weapons, shots and shields, and can also be found in every level. Nothing for sale is random.'],
 	['What can I play it on?', 'iPhone and iPad with iOS 17 or later, and Mac with macOS 14 or later. Touch, keyboard and controllers all work.'],
 	['Does it work without internet?', 'Yes. The whole game works offline. Leaderboards, purchases and iCloud need a connection.'],
-	['Is it too hard for me?', 'There are four difficulties. Gentle is slower and gives revives away. Nightmare is 30% faster and mirrors every room, which is your own fault for choosing it.'],
+	['Is it too hard for me?', 'There are four difficulties. Gentle is slower and gives you two free revives in every level. Nightmare is 30% faster and mirrors every room, which is your own fault for choosing it.'],
 	['May I record it, stream it and post it?', 'Please do. Videos, streams and clips of Mishap are welcome on YouTube, TikTok, Instagram, Twitch and anywhere else.'],
 ];
 

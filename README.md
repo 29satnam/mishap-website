@@ -1,6 +1,6 @@
 # Mishap website
 
-The site of the game Mishap: <https://silverseahog.com/mishap-website/>
+The site of the game Mishap: <https://mishap.silverseahog.com/>
 
 Questions and problems with the game go under [Issues](https://github.com/29satnam/mishap-website/issues/new/choose).
 
@@ -10,9 +10,9 @@ Needs Node 20 or later, and no packages.
 
     node build.mjs     # makes dist/
     npm test           # links, titles, the App Store reader, and that the little room can be finished
-    npm run serve      # http://localhost:8123 (see the note below)
+    npm run serve      # http://localhost:8123
 
-The pages use the path `/mishap-website/`, so to look at them locally, serve a folder that holds `dist` under that name.
+The address is a subdomain at Dynadot: a CNAME record `mishap` that points to `29satnam.github.io`. The name is also set in this repo under Settings, Pages.
 
 - `site.config.json`: the address, the App Store id, an email address for players and profile links. Empty ones aren't shown
 - `src/content.mjs`, `src/privacy.mjs`: the words
