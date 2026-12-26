@@ -2,7 +2,7 @@
 
 The site of the game Mishap: <https://mishap.silverseahog.com/>
 
-Questions and problems with the game go under [Issues](https://github.com/29satnam/mishap-website/issues/new/choose).
+Questions and problems with the game: 29satnam@gmail.com
 
 ## Working on it
 
@@ -14,7 +14,7 @@ Needs Node 20 or later, and no packages.
 
 The address is a subdomain at Dynadot: a CNAME record `mishap` that points to `29satnam.github.io`. The name is also set in this repo under Settings, Pages.
 
-- `site.config.json`: the address, the App Store id, an email address for players and profile links. Empty ones aren't shown
+- `site.config.json`: the address, the App Store id, the email address for players, and profile links. Empty profile links aren't shown
 - `src/content.mjs`, `src/privacy.mjs`: the words
 - `static/js/room.js`: the rules of the little room. `demo.js` draws it
 - `data/`: written by `tools/fetch-appstore.mjs`. Don't edit it by hand

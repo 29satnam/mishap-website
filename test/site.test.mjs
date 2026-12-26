@@ -20,7 +20,7 @@ for (const p of ['', 'whats-new/', 'support/', 'press/', 'privacy/', '404.html']
 		links++;
 	}
 	assert(!/undefined|NaN|\[object/.test(html), `${p}: something is missing`);
-	if (!cfg.email) assert(!/mailto:/.test(html));
+	assert(!/github\.com\/[^"]*issues/.test(html));      // help comes by email
 }
 const a = { trackId: Number(cfg.appId), version: '2.1.0', currentVersionReleaseDate: '2027-01-05T08:00:00Z', releaseDate: '2027-01-05T08:00:00Z', releaseNotes: 'First release.', price: 0, currency: 'USD' };
 assert.equal(take({ results: [] }, []), null);

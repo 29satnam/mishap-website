@@ -10,7 +10,7 @@ const base = new URL(cfg.url).pathname, store = `https://apps.apple.com/app/id${
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const day = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const profiles = Object.entries(cfg.profiles).filter(([, u]) => u);
-const mail = cfg.email ? `<a href="mailto:${cfg.email}">${cfg.email}</a>` : '';
+const mail = `<a href="mailto:${cfg.email}">${cfg.email}</a>`;
 
 const apple = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16.7 12.8c0-2.300 1.900-3.400 2-3.500-1.100-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9s-1.800-.8-3-.8c-1.500 0-2.900.9-3.700 2.200-1.600 2.700-.4 6.800 1.100 9 .8 1.100 1.700 2.300 2.900 2.300s1.600-.7 3-.7 1.800.7 3 .7c1.300 0 2.100-1.100 2.800-2.200.9-1.300 1.300-2.500 1.300-2.600-.1 0-2.500-1-2.500-3.500zM14.400 6c.6-.8 1.100-1.900 1-3-1 .1-2.100.7-2.800 1.500-.6.7-1.200 1.800-1 2.900 1.100.1 2.200-.6 2.800-1.400z"/></svg>';
 const get = app.released ? `<a class="btn yellow" href="${store}">${apple}Get it on the App Store</a>` : `<span class="btn soon">${apple}Coming soon to the App Store</span>`;
@@ -92,7 +92,7 @@ const news = page({
 const help = page({
 	path: 'support/', title: 'Mishap support and contact', about: 'Help with Mishap: purchases, refunds, iCloud progress, controllers and recording clips, and how to reach us.', ld: [crumbs('Support', 'support/'), faqLd(support.map(([q, a]) => [q, a.map(x => x.replace(/<[^>]+>/g, ''))]))],
 	body: `<section class="paper sub"><div class="wrap narrow"><h1>Support</h1><p class="lead">Stuck on something other than a room? The usual answers are here.</p>${qa(support)}
-<h2 id="contact">Contact</h2>${mail ? `<p>Write to ${mail}.</p>` : ''}<p>${mail ? 'You can also ask' : 'Ask'} a question or report a problem on our public help page. You need a free GitHub account, and everybody can read what you write, so please leave out your name, email address and anything about payments.</p><div class="acts"><a class="btn yellow" href="${cfg.issues}/new/choose">Ask or report something</a><a class="btn line" href="${cfg.issues}">See what others asked</a></div>
+<h2 id="contact">Contact</h2><p>Questions, problems, ideas: write to ${mail}. A person reads it.</p><div class="acts"><a class="btn yellow" href="mailto:${cfg.email}?subject=Mishap">Send an email</a></div>
 <p>It helps to say which device you have, the version (in Settings, under Help and privacy), and the world and room number.</p><p>Payments and refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p></div></section>`,
 });
 
@@ -105,7 +105,7 @@ const press = page({
 <div class="wrap narrow"><h2>Pictures</h2><p>Free to use when you write or talk about the game.</p><ul class="shots">${shots.map(([f, n]) => `<li><a href="${base}press/mishap-${f}.jpg" download><img src="${base}img/${f === 'hero' ? 'hero-1000' : f + '-640'}.webp" width="640" height="400" alt="${n}" loading="lazy"><span>${n}</span></a></li>`).join('')}</ul><div class="acts"><a class="btn line" href="${base}press/mishap-story.jpg" download>Tall picture for stories</a><a class="btn line" href="${base}press/mishap-icon.png" download>App icon</a></div>${share()}</div></section>`,
 });
 
-const policy = page({ path: 'privacy/', title: 'Mishap privacy policy', about: 'Mishap collects nothing unless you agree to send a crash report: no accounts, no ads, no analytics.', ld: [crumbs('Privacy', 'privacy/')], body: `<section class="paper sub"><div class="wrap narrow">${privacy({ day: day(cfg.changed.privacy), contact: mail ? `Write to ${mail}. In the game, Settings, Help and privacy, Report a problem opens a mail with the version, the kind of device, the level and the difficulty already in it. You see all of that before you send it.` : `Ask on our <a href="${base}support/#contact">contact page</a>. It is public, so please leave out personal details.` })}</div></section>` });
+const policy = page({ path: 'privacy/', title: 'Mishap privacy policy', about: 'Mishap collects nothing unless you agree to send a crash report: no accounts, no ads, no analytics.', ld: [crumbs('Privacy', 'privacy/')], body: `<section class="paper sub"><div class="wrap narrow">${privacy({ day: day(cfg.changed.privacy), contact: `Write to ${mail}. In the game, Settings, Help and privacy, Report a problem opens a mail with the version, the kind of device, the level and the difficulty already in it. You see all of that before you send it.` })}</div></section>` });
 const lost = page({ path: '404.html', index: false, title: 'That wasn’t a page', about: 'This page is not here.', body: `<section class="paper sub"><div class="wrap narrow lost"><img src="${base}art/strike-dead.svg" width="260" height="260" alt="What is left of Strike"><h1>That wasn’t a page</h1><p class="lead">It looked like one. It always does.</p><div class="acts"><a class="btn yellow" href="${base}">Back to the start</a></div></div></section>` });
 
 fs.rmSync('dist', { recursive: true, force: true });
